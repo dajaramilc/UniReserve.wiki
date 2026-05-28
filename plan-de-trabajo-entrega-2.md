@@ -14,11 +14,16 @@ Adicionalmente, se persigue el **Bono de Excelencia Arquitectónica** (>70 % de 
 ### deployment Diagram
 <img width="1218" height="698" alt="deploymentDiagram" src="https://github.com/user-attachments/assets/c2ac385c-e3b8-4c66-bdf2-f82f12b94c42" />
 
+Este Deployment Diagram representa la arquitectura de despliegue de la plataforma UniReserve dentro de una red Docker compartida. El diagrama muestra cómo el tráfico proveniente de Internet es gestionado inicialmente por el API Gateway implementado con Nginx, encargado del enrutamiento, limitación de peticiones y aplicación de encabezados de seguridad. A partir de este gateway, las solicitudes son distribuidas hacia el monolito principal desarrollado en Django y hacia los microservicios especializados implementados en Flask para pagos, notificaciones y reportes. Además, el diagrama ilustra la integración de procesamiento asíncrono mediante Celery Workers y Redis como broker y sistema de caché, permitiendo desacoplar tareas en segundo plano y mejorar la escalabilidad general del sistema.
+
 ---
  
 ### Component Diagram
 <img width="894" height="500" alt="componentDiagram" src="https://github.com/user-attachments/assets/4acf0d43-c80b-4533-ba4f-d102b63dcdf4" />
 
+Este Component Diagram muestra cómo el monolito Django organiza sus integraciones externas mediante el principio de inversión de dependencias (DIP). Reservation Service actúa como componente central y se comunica con interfaces abstractas como WeatherGateway y AllyClient en lugar de depender directamente de servicios externos.
+
+Las implementaciones concretas son manejadas mediante adapters y clients que encapsulan la comunicación con APIs externas y microservicios Flask de pagos y notificaciones, permitiendo una arquitectura más desacoplada y mantenible.
 
 
 ### Distribución de responsabilidades
