@@ -10,37 +10,16 @@ Evolucionar el monolito Django de la Entrega 1 hacia un ecosistema híbrido y re
 
 Adicionalmente, se persigue el **Bono de Excelencia Arquitectónica** (>70 % de servicios migrados a microservicios) extrayendo Notifications, Reports y manteniendo el Payments existente, para optar por la exención del Parcial 02.
 
-## 2. Arquitectura Objetivo
+## 2. Diagramas Arquitectura
+### deployment Diagram
+<img width="1218" height="698" alt="deploymentDiagram" src="https://github.com/user-attachments/assets/c2ac385c-e3b8-4c66-bdf2-f82f12b94c42" />
 
-```
-                          Internet
-                              |
-                              v
-                +-------------------------+
-                |   Nginx API Gateway     |   :80
-                |   (rate-limit, headers) |
-                +------------+------------+
-                             |
-        +-------+------------+---------------+-----------+
-        |       |            |               |           |
-        v       v            v               v           v
-    Django   Flask        Flask          Flask        Static
-    monolito payments     notifications  reports      assets
-    :8000    :5001        :5002          :5003
-        \       \             \             /
-         \       \             \           /
-          \       \             v         /
-           +-------+----->  Celery worker
-                          (async tasks)
-                                |
-                                v
-                              Redis
-                          (broker + cache)
+---
+ 
+### Component Diagram
+<img width="894" height="500" alt="componentDiagram" src="https://github.com/user-attachments/assets/4acf0d43-c80b-4533-ba4f-d102b63dcdf4" />
 
-    Adapters (Dependency Inversion):
-      - WeatherGateway -> OpenWeatherAdapter  (3rd party)
-      - AllyClient     -> HttpAllyAdapter     (equipo aliado, env-driven)
-```
+
 
 ### Distribución de responsabilidades
 
