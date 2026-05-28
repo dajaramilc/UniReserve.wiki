@@ -11,7 +11,8 @@ AWS Academy.
 UniReserve pasó de **un monolito + un microservicio (pagos)** a un
 **ecosistema de 8 servicios coordinados por Nginx**:
 
-<img width="2345" height="816" alt="orquestacion" src="https://github.com/user-attachments/assets/29ff2e81-3a2a-4468-8f63-993136d5a800" />
+<img width="2013" height="670" alt="BIGdiagram" src="https://github.com/user-attachments/assets/d75ace4e-b25f-40d6-83fd-aab935699e1a" />
+
 
 Este Deployment Diagram representa la arquitectura de despliegue e infraestructura de la plataforma UniReserve. El diagrama muestra cómo los distintos servicios se distribuyen dentro de la red Docker, incluyendo el API Gateway en Nginx, el monolito Django, los workers de Celery, Redis como broker y caché, y los microservicios especializados desarrollados en Flask. También ilustra la comunicación entre componentes, el enrutamiento de solicitudes y las integraciones externas utilizadas por el sistema.
 
