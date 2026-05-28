@@ -11,43 +11,19 @@ AWS Academy.
 UniReserve pasó de **un monolito + un microservicio (pagos)** a un
 **ecosistema de 8 servicios coordinados por Nginx**:
 
-```
-                              Internet
-                                  |
-                                  v
-                  +---------------------------------+
-                  |   Nginx API Gateway (puerto 80) |
-                  |  rate-limit + security headers  |
-                  +-------+----------+--------+-----+
-                          |          |        |  \
-                          |          |        |   `---> /api/v1/reports/
-                          |          |        v
-                          |          v   /api/v1/notifications/
-                          |    /api/v2/payments/
-                          v
-                /, /admin/, /api/, /i18n/
-                          |
-                  +---------------+         +-------------+
-                  | Django (8000) |         | Celery      |
-                  |  apps.web     |<------->| Worker      |
-                  |  apps.res...  |  Redis  | x N         |
-                  +-------+-------+ pub/sub +-------------+
-                          |                        |
-                          v                        v
-                 Adapters (DIP)          Adapters reuse
-                  - PaymentsGateway      mismas clases
-                  - WeatherGateway
-                  - AllyClient
-                  - NotificationProvider
-                          |
-              +-----------+----------+----------+
-              v           v          v          v
-        payments_svc  notif_svc  reports_svc  ally_mock
-          (Flask)     (Flask)     (Flask)     (Flask)
-           :5000       :5002       :5003       :5050
-              \                                  /
-               `------ Open-Meteo (3rd party) --'
-```
+<img width="2345" height="816" alt="orquestacion" src="https://github.com/user-attachments/assets/29ff2e81-3a2a-4468-8f63-993136d5a800" />
+
+Este Deployment Diagram representa la arquitectura de despliegue e infraestructura de la plataforma UniReserve. El diagrama muestra cómo los distintos servicios se distribuyen dentro de la red Docker, incluyendo el API Gateway en Nginx, el monolito Django, los workers de Celery, Redis como broker y caché, y los microservicios especializados desarrollados en Flask. También ilustra la comunicación entre componentes, el enrutamiento de solicitudes y las integraciones externas utilizadas por el sistema.
+
+---
+
+<img width="900" height="515" alt="DIP_adapterArchitecture" src="https://github.com/user-attachments/assets/cddeb387-f6d4-45bb-b197-685fd362ea05" />
+
+Este Component Diagram describe la arquitectura interna de software basada en el principio de inversión de dependencias (DIP) y el patrón Adapter. El diagrama muestra cómo los servicios principales de la aplicación interactúan con interfaces abstractas en lugar de depender directamente de implementaciones externas concretas. Además, representa las relaciones entre los adapters, los microservicios auxiliares y las APIs externas, destacando el desacoplamiento, la modularidad y la mantenibilidad del sistema.
+
+
+
+---
 
 ## 2. Microservicios extraídos (rumbo al bono >70 %)
 
