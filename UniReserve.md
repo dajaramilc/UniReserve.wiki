@@ -16,6 +16,8 @@ Este proyecto corresponde a:
 
 ---
 ## Main view
-<img width="1244" height="855" alt="UniReservMain" src="https://github.com/user-attachments/assets/8aa5d716-7c8f-48db-ba18-6080548e2b4d" />
+
+<img width="1347" height="646" alt="mainfoto" src="https://github.com/user-attachments/assets/3161639f-02b0-402f-9594-30328bc1a52d" />
+
 
 
